@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraMove - Decision Assurance Relocation Platform</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Responsive App Layout -->
+  <div class="app-layout">
+    
+    <!-- Desktop Left Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <svg class="brand-logo" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <h2>AuraMove</h2>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button class="side-nav-item active" id="side-tab-home">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Home Dashboard</span>
+        </button>
+        
+        <button class="side-nav-item" id="side-tab-properties">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+          </svg>
+          <span>Properties</span>
+        </button>
+        
+        <button class="side-nav-item" id="side-tab-concierge">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Concierge Chat</span>
+        </button>
+        
+        <button class="side-nav-item" id="side-tab-profile">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Profile Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-status-box">
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span>Decision Assurance Live</span>
+        </div>
+        <p class="status-desc">Live verification cross-checking active in Bengaluru</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline btn-full btn-sm" id="reset-prototype">Reset Demo</button>
+      </div>
+    </aside>
+
+    <!-- Main Viewport Canvas -->
+    <main class="app-main">
+      
+      <!-- ==================== SCREEN 0: PROFILE SETUP ==================== -->
+      <section class="screen active" id="screen-0">
+        <div class="screen-content scrollable">
+          <div class="container-width-sm">
+            <div class="welcome-section">
+              <div class="logo-accent">A</div>
+              <h1>Find Your Ideal Home</h1>
+              <p class="desc">Let's personalise your Bengaluru move with real-time verification and decision assurance.</p>
+            </div>
+            
+            <form id="profile-form" class="setup-form card">
+              <div class="form-group">
+                <label for="input-name">What is your name?</label>
+                <input type="text" id="input-name" value="Aditi" placeholder="Enter your name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="input-workplace">Workplace Location</label>
+                <input type="text" id="input-workplace" value="Koramangala, Bengaluru" placeholder="Office address or neighborhood" required>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label>Monthly Budget Limit</label>
+                  <span class="range-val" id="val-budget">₹15,000</span>
+                </div>
+                <input type="range" id="input-budget" min="10000" max="30000" step="1000" value="15000">
+                <div class="range-labels">
+                  <span>₹10,000</span>
+                  <span>₹20,000</span>
+                  <span>₹30,000</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label>Max Commute Time (to work)</label>
+                  <span class="range-val" id="val-commute">30 min</span>
+                </div>
+                <input type="range" id="input-commute" min="15" max="60" step="5" value="30">
+                <div class="range-labels">
+                  <span>15 min</span>
+                  <span>35 min</span>
+                  <span>60 min</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Do you need meals included in rent?</label>
+                <div class="toggle-group">
+                  <label class="toggle-btn active" id="food-yes-label">
+                    <input type="radio" name="input-food" value="yes" checked>
+                    <span>Yes, Include Food</span>
+                  </label>
+                  <label class="toggle-btn" id="food-no-label">
+                    <input type="radio" name="input-food" value="no">
+                    <span>No preference</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Select Your Top Priorities (Select up to 4)</label>
+                <div class="chips-grid" id="priorities-setup">
+                  <div class="priority-chip selected" data-priority="Safety" data-emoji="🛡️">🛡️ Safety</div>
+                  <div class="priority-chip selected" data-priority="Commute" data-emoji="🚇">🚇 Low Commute</div>
+                  <div class="priority-chip selected" data-priority="Food" data-emoji="🍱">🍱 Food Available</div>
+                  <div class="priority-chip selected" data-priority="Budget" data-emoji="💰">💰 Under Budget</div>
+                  <div class="priority-chip" data-priority="Wifi" data-emoji="🌐">🌐 Fast Wi-Fi</div>
+                  <div class="priority-chip" data-priority="Power" data-emoji="⚡">⚡ Power Backup</div>
+                  <div class="priority-chip" data-priority="Gym" data-emoji="🏋️">🏋️ Gym Access</div>
+                  <div class="priority-chip" data-priority="SingleRoom" data-emoji="🛏️">🛏️ Single Occupancy</div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full margin-top-lg">
+                Find My Personalised Matches →
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 1: HOME / RELOCATION DASHBOARD ==================== -->
+      <section class="screen" id="screen-1">
+        <!-- Top Nav -->
+        <header class="app-header">
+          <div class="user-info">
+            <h2 id="home-greeting">Good morning, Aditi 👋</h2>
+            <p id="home-subtext">Bengaluru move · 14 days away</p>
+          </div>
+          <div class="header-actions">
+            <button class="icon-btn" id="bell-btn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="badge-dot"></span>
+            </button>
+            <div class="avatar-small">A</div>
+          </div>
+        </header>
+
+        <div class="screen-content scrollable">
+          <div class="container-width-lg">
+            
+            <!-- Relocation Journey Card -->
+            <div class="card journey-card">
+              <h3>Your Relocation Journey</h3>
+              <div class="journey-stepper">
+                <div class="step checked" id="step-profile">
+                  <span class="icon">✓</span>
+                  <span class="label">Profile</span>
+                </div>
+                <div class="step active" id="step-explore">
+                  <span class="icon">2</span>
+                  <span class="label">Explore</span>
+                </div>
+                <div class="step" id="step-select">
+                  <span class="icon">3</span>
+                  <span class="label">Select</span>
+                </div>
+                <div class="step" id="step-movein">
+                  <span class="icon">4</span>
+                  <span class="label">Move-in</span>
+                </div>
+                <div class="step" id="step-settle">
+                  <span class="icon">5</span>
+                  <span class="label">Settle</span>
+                </div>
+              </div>
+              <div class="journey-action-box">
+                <p id="journey-instruction">Next Step: Explore your personalised property recommendations</p>
+                <button class="btn btn-primary btn-sm" id="journey-action-btn">View Recommended Properties</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Home Grid: Two Columns on Desktop -->
+            <div class="home-dynamic-grid">
+              
+              <!-- Column Left: Priorities & Alerts -->
+              <div class="home-grid-left">
+                <!-- Post-Move Status Area (Dynamically displayed when moved-in) -->
+                <div class="post-move-alert card hidden" id="post-move-status-card">
+                  <div class="alert-header">
+                    <span class="emoji">🎉</span>
+                    <div class="alert-title">
+                      <h4>Move-in Complete</h4>
+                      <p>Welcome to Bengaluru!</p>
+                    </div>
+                  </div>
+                  <p class="alert-desc">How is your move-in experience at Urban Nest PG?</p>
+                  <div class="btn-group-row">
+                    <button class="btn btn-outline btn-sm" id="btn-move-good">Everything is good 🙂</button>
+                    <button class="btn btn-danger btn-sm" id="btn-report-issue">Report an Issue ⚠️</button>
+                  </div>
+                </div>
+
+                <!-- Post-Move Active Issue Tracker -->
+                <div class="card hidden" id="post-move-tracker-card">
+                  <div class="tracker-header">
+                    <h4>Active Recovery File #AM-2840</h4>
+                    <span class="status-pill warning">Reviewing</span>
+                  </div>
+                  <p class="tracker-desc">Room mismatch issue reported. Concierge has initiated video verification cross-check.</p>
+                  <div class="stepper-recovery-mini">
+                    <div class="r-step completed">Submitted</div>
+                    <div class="r-step active">Reviewing</div>
+                    <div class="r-step">Resolution</div>
+                  </div>
+                  <button class="btn btn-outline btn-sm btn-full" id="btn-view-tracker-details">Track Recovery Details</button>
+                </div>
+
+                <!-- Priorities Section -->
+                <section class="home-section card priorities-card">
+                  <div class="section-title-row">
+                    <h3>Your Priorities</h3>
+                    <span class="text-link" id="edit-priorities-link">Edit</span>
+                  </div>
+                  <div class="priorities-grid" id="home-priorities-list">
+                    <div class="priority-small-card"><span class="p-emoji">🛡️</span><span class="p-text">Safety</span></div>
+                    <div class="priority-small-card"><span class="p-emoji">🚇</span><span class="p-text">Under 30 min commute</span></div>
+                    <div class="priority-small-card"><span class="p-emoji">🍱</span><span class="p-text">Food available</span></div>
+                    <div class="priority-small-card"><span class="p-emoji">💰</span><span class="p-text">Under ₹15,000</span></div>
+                  </div>
+                </section>
+                
+                <!-- Concierge card -->
+                <div class="card concierge-card">
+                  <div class="concierge-meta">
+                    <div class="avatar-group">
+                      <div class="avatar-agent">💬</div>
+                      <span class="online-indicator"></span>
+                    </div>
+                    <div class="concierge-text-info">
+                      <h4>Need help deciding?</h4>
+                      <p>Ask your relocation concierge about properties, payments or moving concerns.</p>
+                    </div>
+                  </div>
+                  <button class="btn btn-secondary btn-full" id="home-chat-concierge-btn">Chat with Concierge</button>
+                </div>
+              </div>
+
+              <!-- Column Right: Property Recommendations (Top 2 shown on Home) -->
+              <div class="home-grid-right">
+                <section class="home-section">
+                  <div class="section-title-row">
+                    <h3>Recommended for You</h3>
+                    <span class="text-link" id="see-all-recommendations">See All Recommendations →</span>
+                  </div>
+                  <div class="recommendations-container" id="home-property-cards">
+                    <!-- Dynamically generated top 2 cards -->
+                  </div>
+                </section>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: VIDEO VERIFICATION ==================== -->
+      <section class="screen" id="screen-2">
+        <header class="app-header-back">
+          <button class="back-btn" id="s2-back-btn">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <h3>Video Verification</h3>
+          <div class="placeholder-nav-right"></div>
+        </header>
+
+        <div class="screen-content scrollable">
+          <div class="container-width-md">
+            <div class="verification-title-box">
+              <h2 id="s2-property-title">Urban Nest PG</h2>
+              <p id="s2-property-loc">Koramangala, Bengaluru</p>
+              <div class="verification-date-tag">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <span>Verified on: 28 June 2026</span>
+              </div>
+            </div>
+
+            <!-- Video Player Simulator Widescreen Layout -->
+            <div class="video-player-container-desktop">
+              <div class="video-player-box-wrap">
+                <div class="video-mockup" id="video-mockup-player">
+                  <div class="video-thumbnail" id="video-thumbnail-overlay">
+                    <div class="play-button-ring">
+                      <div class="play-button-triangle"></div>
+                    </div>
+                    <span>▶ Watch Verified Property Tour</span>
+                  </div>
+                  
+                  <!-- HUD overlay -->
+                  <div class="video-hud hidden" id="video-hud">
+                    <div class="scanner-line"></div>
+                    <div class="hud-top">
+                      <span class="hud-badge rec">● REC</span>
+                      <span class="hud-badge item-name" id="hud-current-scan">Area: Room Entrance</span>
+                    </div>
+                    <div class="hud-bottom">
+                      <div class="hud-meter">
+                        <span>Water Flow:</span>
+                        <div class="bar-fill" id="hud-water-flow" style="width: 85%;"></div>
+                      </div>
+                      <div class="hud-meter">
+                        <span>Wi-Fi Speed:</span>
+                        <span id="hud-wifi-speed">142 Mbps</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <p class="video-note">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: text-bottom; margin-right: 4px;">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                  </svg>
+                  This video was recorded as part of the property's verification process and shows the areas reviewed during the visit.
+                </p>
+              </div>
+
+              <!-- Side panel for bullets on Desktop -->
+              <div class="verification-bullets-list">
+                <h4>Inspection Checkpoints Verified</h4>
+                <ul class="checkmark-list font-sm">
+                  <li><span class="check-icon">✓</span> Room condition matches photographs</li>
+                  <li><span class="check-icon">✓</span> Plumbing and tap pressure functional</li>
+                  <li><span class="check-icon">✓</span> Wi-Fi speed and router range tested (142 Mbps)</li>
+                  <li><span class="check-icon">✓</span> Smart locks and building security operational</li>
+                  <li><span class="check-icon">✓</span> Kitchen cleanliness & food safety</li>
+                  <li><span class="check-icon">✓</span> Deposit terms confirmed with landlord</li>
+                </ul>
+                
+                <div class="btn-group-stacked margin-top-lg">
+                  <button class="btn btn-primary" id="s2-continue-btn">Continue to Details →</button>
+                  <button class="btn btn-outline" id="s2-back-prop-btn">Back to Property</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: PROPERTIES / SHORTLIST ==================== -->
+      <section class="screen" id="screen-3">
+        <header class="app-header-simple">
+          <h2>Recommended for You</h2>
+          <p>Based on your budget, commute and preferences</p>
+        </header>
+
+        <div class="screen-content scrollable">
+          <div class="container-width-lg">
+            <!-- Filter Chips -->
+            <div class="filters-scroll">
+              <button class="filter-chip active" id="f-budget">Budget</button>
+              <button class="filter-chip active" id="f-commute">Commute</button>
+              <button class="filter-chip active" id="f-food">Food</button>
+              <button class="filter-chip" id="f-type">Accommodation Type</button>
+            </div>
+
+            <!-- Grid Layout: 3 Columns on Desktop, 1 Column on Mobile -->
+            <div class="properties-list-container" id="shortlist-properties-container">
+              <!-- Dynamically populated properties shortlist (3 cards) -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 4: PROPERTY DETAILS ==================== -->
+      <section class="screen" id="screen-4">
+        <header class="app-header-back">
+          <button class="back-btn" id="s4-back-btn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <div class="header-center-title">Property Details</div>
+          <button class="back-btn" id="s4-favorite-btn">
+            <svg id="heart-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+        </header>
+
+        <div class="screen-content scrollable">
+          <div class="container-width-lg">
+            
+            <!-- Desktop Layout: Two Column Split -->
+            <div class="property-details-split">
+              
+              <!-- Column Left: Image Gallery & Verification Reports -->
+              <div class="details-split-left">
+                <!-- Hero Widescreen Banner -->
+                <div class="hero-image-container" id="s4-hero-bg">
+                  <!-- Injected SVG map/graphic -->
+                </div>
+
+                <div class="details-main-meta margin-top-md">
+                  <h1 id="s4-title">Urban Nest PG</h1>
+                  <p class="location" id="s4-loc">Koramangala, Bengaluru</p>
+                  
+                  <div class="badge-row" id="s4-badges">
+                    <span class="badge success">✓ Video Verified</span>
+                    <span class="badge info">Food Included</span>
+                    <span class="badge warning">22 min commute</span>
+                  </div>
+                </div>
+
+                <!-- Section 1: Why We Recommended This -->
+                <section class="details-section">
+                  <h3>Why We Recommended This</h3>
+                  <p class="section-subtext">Why this matches your needs</p>
+                  <ul class="match-list" id="s4-recommendation-matches">
+                    <li><span class="bullet-icon">✓</span> Within your budget</li>
+                    <li><span class="bullet-icon">✓</span> 22-minute commute</li>
+                    <li><span class="bullet-icon">✓</span> Food included</li>
+                    <li><span class="bullet-icon">✓</span> Matches 4 of your 5 preferences</li>
+                  </ul>
+                </section>
+
+                <!-- Section 2: Verification Checklist -->
+                <section class="details-section">
+                  <h3>Verification Summary</h3>
+                  <div class="verification-card-box">
+                    <ul class="checklist-grid">
+                      <li><span class="check-box checked">✓</span> Room condition checked</li>
+                      <li><span class="check-box checked">✓</span> Rent confirmed</li>
+                      <li><span class="check-box checked">✓</span> Deposit confirmed</li>
+                      <li><span class="check-box checked">✓</span> Wi-Fi availability checked</li>
+                      <li><span class="check-box checked">✓</span> Food arrangement reviewed</li>
+                      <li><span class="check-box checked">✓</span> Amenities checked</li>
+                    </ul>
+                    <button class="btn btn-outline btn-full margin-top-md" id="s4-watch-video-btn">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align: middle; margin-right: 6px;">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                      </svg>
+                      Watch Verification Video
+                    </button>
+                  </div>
+                </section>
+              </div>
+
+              <!-- Column Right: Pricing Checkout card (Sticky Sidebar layout) -->
+              <div class="details-split-right">
+                <div class="sticky-cost-card card">
+                  <div class="sticky-card-header">
+                    <div class="price-row">
+                      <span class="price-val" id="s4-rent">₹11,500</span>
+                      <span class="price-unit">/month</span>
+                    </div>
+                    <span class="free-text font-sm">No Brokerage</span>
+                  </div>
+                  
+                  <hr class="section-divider">
+
+                  <div class="cost-table-simple">
+                    <div class="cost-line">
+                      <span>Monthly Rent</span>
+                      <strong id="s4-cost-rent">₹11,500</strong>
+                    </div>
+                    <div class="cost-line">
+                      <span>Security Deposit</span>
+                      <strong id="s4-cost-deposit">₹20,000</strong>
+                    </div>
+                    <div class="cost-line">
+                      <span>Food & Maintenance</span>
+                      <span class="success-text">Included</span>
+                    </div>
+                    <div class="cost-line">
+                      <span>Electricity</span>
+                      <span class="text-muted font-sm">Separate (Sub-metered)</span>
+                    </div>
+                    <div class="cost-line highlight-cost">
+                      <span>Concierge Assurance Fee</span>
+                      <strong>₹1,500</strong>
+                    </div>
+                  </div>
+
+                  <p class="cost-notice font-sm">AuraMove checks the rental terms and matches them against landlord contracts to ensure zero hidden charges.</p>
+
+                  <div class="sticky-actions-group">
+                    <button class="btn btn-primary btn-full" id="s4-select-property-btn">Select This Property</button>
+                    <button class="btn btn-outline btn-full" id="s4-ask-concierge-btn">Ask Concierge</button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 5: CONCIERGE CHAT ==================== -->
+      <section class="screen" id="screen-5">
+        <header class="app-header-back">
+          <button class="back-btn" id="s5-back-btn">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <div class="header-agent-profile">
+            <div class="agent-avatar">💬</div>
+            <div class="agent-details">
+              <h4>Your Relocation Concierge</h4>
+              <span class="status-online">● Online</span>
+            </div>
+          </div>
+          <div class="placeholder-nav-right"></div>
+        </header>
+
+        <!-- Dynamic Chat Widescreen Layout -->
+        <div class="chat-main-wrapper">
+          
+          <!-- Chat Sidebar (Suggested Options on Desktop) -->
+          <div class="chat-suggested-sidebar">
+            <h4>Quick Assurance Queries</h4>
+            <p class="font-sm text-muted">Click any query chip to ask the concierge instantly:</p>
+            <div class="suggested-chips-container" id="chat-suggested-chips">
+              <button class="suggestion-chip">Is food included?</button>
+              <button class="suggestion-chip">Is the deposit refundable?</button>
+              <button class="suggestion-chip">How is the commute?</button>
+              <button class="suggestion-chip">What if the room is different?</button>
+            </div>
+          </div>
+
+          <!-- Chat Dialog Section -->
+          <div class="chat-dialog-area">
+            <div class="messages-container scrollable" id="chat-messages-log">
+              <div class="message incoming">
+                <div class="msg-bubble">
+                  Hi Aditi! I'm your relocation concierge. I verify these properties in person to ensure your peace of mind. Ask me anything!
+                </div>
+                <span class="msg-time">09:42 AM</span>
+              </div>
+            </div>
+
+            <!-- Chat Footer Input -->
+            <footer class="screen-footer-chat">
+              <input type="text" id="chat-input" placeholder="Type your question..." autocomplete="off">
+              <button class="send-btn" id="chat-send-btn">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </footer>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 6: BOOKING SUMMARY ==================== -->
+      <section class="screen" id="screen-6">
+        <header class="app-header-back">
+          <button class="back-btn" id="s6-back-btn">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <h3>Booking Summary</h3>
+          <div class="placeholder-nav-right"></div>
+        </header>
+
+        <div class="screen-content scrollable">
+          <div class="container-width-lg">
+            
+            <div class="booking-split-layout">
+              <!-- Left Column: Selected Property and Checklist -->
+              <div class="booking-split-left">
+                <!-- Selected Property summary card -->
+                <div class="selected-property-summary card">
+                  <div class="summary-meta">
+                    <h4 id="s6-prop-name">Urban Nest PG</h4>
+                    <p class="location" id="s6-prop-loc">Koramangala, Bengaluru</p>
+                    <div class="move-in-date-badge">
+                      <span>📅 Move-in: 20 July 2026</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Documentation Checklist -->
+                <section class="summary-section">
+                  <h3>Documentation Checklist</h3>
+                  <ul class="docs-checklist">
+                    <li>
+                      <label class="doc-item">
+                        <input type="checkbox" checked disabled>
+                        <span class="checkbox-custom">✓</span>
+                        <div class="doc-text">
+                          <strong>ID Proof (Aadhaar / Passport)</strong>
+                          <span class="badge success-light">Uploaded</span>
+                        </div>
+                      </label>
+                    </li>
+                    <li>
+                      <label class="doc-item">
+                        <input type="checkbox" id="chk-employment">
+                        <span class="checkbox-custom"></span>
+                        <div class="doc-text">
+                          <strong>Employment/College Verification</strong>
+                          <span class="badge pending-light" id="badge-employment">Pending upload</span>
+                        </div>
+                      </label>
+                    </li>
+                    <li>
+                      <label class="doc-item">
+                        <input type="checkbox" id="chk-agreement">
+                        <span class="checkbox-custom"></span>
+                        <div class="doc-text">
+                          <strong>Rental Agreement Review</strong>
+                          <span class="badge pending-light" id="badge-agreement">Auto-generated draft</span>
+                        </div>
+                      </label>
+                    </li>
+                    <li>
+                      <label class="doc-item">
+                        <input type="checkbox" id="chk-emergency">
+                        <span class="checkbox-custom"></span>
+                        <div class="doc-text">
+                          <strong>Emergency Contact Details</strong>
+                          <span class="badge pending-light" id="badge-emergency">Required</span>
+                        </div>
+                      </label>
+                    </li>
+                  </ul>
+                </section>
+              </div>
+
+              <!-- Right Column: Final Price Summary & Confirmation -->
+              <div class="booking-split-right">
+                <section class="summary-section">
+                  <h3>Cost Breakdown</h3>
+                  <div class="cost-summary-list">
+                    <div class="summary-row">
+                      <span>Monthly Rent</span>
+                      <span id="s6-rent-val">₹11,500</span>
+                    </div>
+                    <div class="summary-row">
+                      <span>Security Deposit</span>
+                      <span id="s6-deposit-val">₹20,000</span>
+                    </div>
+                    <div class="summary-row">
+                      <span>Concierge Service Fee</span>
+                      <span>₹1,500</span>
+                    </div>
+                    <div class="summary-row highlight-row border-top">
+                      <span>Amount payable now</span>
+                      <strong id="s6-total-payable">₹21,500</strong>
+                    </div>
+                    <p class="sub-disclaimer">Assurance fee secures your live verification guarantee. Monthly rent is paid directly to the verified provider on move-in.</p>
+                  </div>
+                </section>
+
+                <div class="info-notice-card card">
+                  <span class="notice-icon">🛡️</span>
+                  <div class="notice-content">
+                    <h5>Decision Assurance Guarantee</h5>
+                    <p>Review the property verification video and deposit rules. AuraMove guarantees that if the physical room layout differs from the video, a full recovery plan will activate.</p>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary btn-full margin-top-md" id="confirm-booking-btn">Confirm Selection →</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Success Overlay Modal -->
+        <div class="success-modal-overlay hidden" id="booking-success-modal">
+          <div class="success-card">
+            <div class="success-checkmark-ring">
+              <div class="success-checkmark">L</div>
+            </div>
+            <h3>Property Selected Successfully!</h3>
+            <p>Your room at <strong id="success-prop-title">Urban Nest PG</strong> is secured. Your relocation concierge will coordinate your documentation review and keys pick-up.</p>
+            
+            <div class="success-steps-summary">
+              <div class="mini-step checked">✓ Details Confirmed</div>
+              <div class="mini-step checked">✓ Video Verification Stamped</div>
+              <div class="mini-step active">⏳ Documentation Verification (Concierge-led)</div>
+            </div>
+            
+            <button class="btn btn-primary btn-full" id="success-home-btn">Go to Home</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 7: REPORT AN ISSUE ==================== -->
+      <section class="screen" id="screen-7">
+        <header class="app-header-back">
+          <button class="back-btn" id="s7-back-btn">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <h3>Report an Issue</h3>
+          <div class="placeholder-nav-right"></div>
+        </header>
+
+        <div class="screen-content scrollable">
+          <div class="container-width-md">
+            
+            <!-- Issue Form Content -->
+            <div id="issue-main-content">
+              <div class="issue-instruction-box">
+                <h2>What's wrong?</h2>
+                <p class="desc">Select the issue category to cross-check with your verification report. Concierge will respond within 15 minutes.</p>
+              </div>
+
+              <!-- Issue Grid Selection -->
+              <div class="issue-grid" id="issue-categories-grid">
+                <button class="issue-select-card" data-issue="Room differs from video">
+                  <span class="issue-emoji">🛏️</span>
+                  <strong>Room differs from video</strong>
+                </button>
+                <button class="issue-select-card" data-issue="Amenity unavailable">
+                  <span class="issue-emoji">🔌</span>
+                  <strong>Amenity unavailable</strong>
+                </button>
+                <button class="issue-select-card" data-issue="Food issue">
+                  <span class="issue-emoji">🍱</span>
+                  <strong>Food issue</strong>
+                </button>
+                <button class="issue-select-card" data-issue="Unexpected charge">
+                  <span class="issue-emoji">💰</span>
+                  <strong>Unexpected charge</strong>
+                </button>
+                <button class="issue-select-card" data-issue="Documentation issue">
+                  <span class="issue-emoji">📄</span>
+                  <strong>Documentation issue</strong>
+                </button>
+                <button class="issue-select-card" data-issue="Other">
+                  <span class="issue-emoji">❓</span>
+                  <strong>Other</strong>
+                </button>
+              </div>
+
+              <!-- Detailed Issue Input (Revealed after clicking a card) -->
+              <div class="issue-form-section hidden" id="issue-detail-form">
+                <hr class="section-divider">
+                <h4 id="issue-detail-heading">Tell us what is different:</h4>
+                <textarea id="issue-desc" placeholder="Please describe the discrepancies in detail..." rows="4"></textarea>
+
+                <div class="upload-photo-section">
+                  <span>Upload Photo / Video (evidence)</span>
+                  <div class="mock-upload-area" id="mock-upload-btn">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <p id="upload-status-text">Click or drag files here to upload</p>
+                  </div>
+                </div>
+
+                <button class="btn btn-danger btn-full margin-top-md" id="submit-issue-btn">Submit Issue</button>
+              </div>
+            </div>
+
+            <!-- Issue Recovery Flow Tracker (Show after submission) -->
+            <div class="issue-recovery-status-box hidden" id="issue-submitted-status">
+              <div class="recovery-badge-box">
+                <div class="success-checkmark-ring mini-ring">
+                  <div class="success-checkmark">L</div>
+                </div>
+                <h3>We've received your issue</h3>
+              </div>
+              <p class="desc">Your concierge is reviewing the discrepancy between the verification record and the current condition.</p>
+              
+              <div class="recovery-flow-container">
+                <div class="flow-step completed">
+                  <div class="bullet">✓</div>
+                  <span>Issue Submitted</span>
+                </div>
+                <div class="flow-step active">
+                  <div class="bullet animate-pulse">2</div>
+                  <span>Review in Progress</span>
+                </div>
+                <div class="flow-step">
+                  <div class="bullet">3</div>
+                  <span>Provider Contacted</span>
+                </div>
+                <div class="flow-step">
+                  <div class="bullet">4</div>
+                  <span>Resolution</span>
+                </div>
+              </div>
+
+              <div class="btn-group-stacked margin-top-lg">
+                <button class="btn btn-secondary" id="btn-recovery-chat">Chat with Concierge</button>
+                <button class="btn btn-outline" id="btn-recovery-home">Return to Dashboard</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 8: SETTLEMENT SUPPORT ==================== -->
+      <section class="screen" id="screen-8">
+        <header class="app-header-back">
+          <button class="back-btn" id="s8-back-btn">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <h3>Settlement Support</h3>
+          <div class="placeholder-nav-right"></div>
+        </header>
+
+        <div class="screen-content scrollable">
+          <div class="container-width-md">
+            <div class="settlement-intro">
+              <h2>Your First Week in Bengaluru</h2>
+              <p>Curated tips and essential guides near Koramangala to help you settle in smoothly.</p>
+            </div>
+
+            <!-- Settlement Category Grid -->
+            <div class="settlement-grid">
+              <div class="settlement-card-tile" id="s8-tile-food">
+                <div class="icon-wrap">🍔</div>
+                <div>
+                  <h4>Food & Essentials</h4>
+                  <p>Curated local kitchens, tiffin services and delivery hubs.</p>
+                </div>
+              </div>
+              <div class="settlement-card-tile" id="s8-tile-commute">
+                <div class="icon-wrap">🚇</div>
+                <div>
+                  <h4>Commute Guide</h4>
+                  <p>Metro lines, reliable auto zones and shuttle services.</p>
+                </div>
+              </div>
+              <div class="settlement-card-tile" id="s8-tile-local">
+                <div class="icon-wrap">💊</div>
+                <div>
+                  <h4>Local Essentials</h4>
+                  <p>24x7 Pharmacies, clinics, ATMs, and laundry pickup points.</p>
+                </div>
+              </div>
+              <div class="settlement-card-tile" id="s8-tile-concierge">
+                <div class="icon-wrap">💬</div>
+                <div>
+                  <h4>Need Help?</h4>
+                  <p>Speak to your concierge immediately for quick queries.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Modal Details for Settlement Tiles -->
+            <div class="card hidden" id="settlement-details-panel">
+              <div class="panel-header">
+                <h4 id="settlement-panel-title">Commute Guide</h4>
+                <button class="close-btn" id="close-settlement-panel">×</button>
+              </div>
+              <div class="panel-body" id="settlement-panel-content">
+                <!-- Injected dynamically -->
+              </div>
+            </div>
+
+            <!-- Feedback Area -->
+            <section class="feedback-section card margin-top-lg margin-bottom-lg">
+              <h4>How is your relocation experience so far?</h4>
+              <div class="rating-stars" id="star-rating-box">
+                <span class="star" data-rating="1">☆</span>
+                <span class="star" data-rating="2">☆</span>
+                <span class="star" data-rating="3">☆</span>
+                <span class="star" data-rating="4">☆</span>
+                <span class="star" data-rating="5">☆</span>
+              </div>
+              <textarea id="feedback-text" placeholder="Write any feedback or suggestions..." rows="2" class="hidden"></textarea>
+              <button class="btn btn-secondary btn-full btn-sm margin-top-md hidden" id="submit-feedback-btn">Share Feedback</button>
+              <div class="success-message font-sm hidden" id="feedback-success">
+                Thank you! Your feedback helps us improve the decision assurance model.
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile View Only) -->
+    <nav class="bottom-navbar" id="bottom-navbar">
+      <button class="nav-item active" id="tab-home">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Home</span>
+      </button>
+      
+      <button class="nav-item" id="tab-properties">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+        </svg>
+        <span>Properties</span>
+      </button>
+      
+      <button class="nav-item" id="tab-concierge">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Concierge</span>
+      </button>
+      
+      <button class="nav-item" id="tab-profile">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
